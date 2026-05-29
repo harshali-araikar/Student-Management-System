@@ -127,6 +127,4 @@ Student_Management_System.postman_collection.json
 
 ---
 
-## Author
 
-Yash Parate
