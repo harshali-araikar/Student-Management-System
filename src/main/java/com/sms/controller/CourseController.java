@@ -5,6 +5,8 @@ import com.sms.service.CourseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/courses")
 @RequiredArgsConstructor
@@ -18,5 +20,20 @@ public class CourseController {
 
         return courseService
                 .saveCourse(course);
+    }
+
+
+    @GetMapping
+    public List<Course> getAllCourses() {
+
+        return courseService.getAllCourses();
+    }
+
+    @DeleteMapping("/{id}")
+    public String deleteCourse(@PathVariable Long id) {
+
+        courseService.deleteCourse(id);
+
+        return "Course deleted successfully.";
     }
 }

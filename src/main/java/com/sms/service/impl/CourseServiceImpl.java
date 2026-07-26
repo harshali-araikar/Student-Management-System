@@ -6,6 +6,8 @@ import com.sms.service.CourseService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class CourseServiceImpl
@@ -18,5 +20,20 @@ public class CourseServiceImpl
             Course course) {
 
         return courseRepository.save(course);
+    }
+//added more methods
+    @Override
+    public List<Course> getAllCourses() {
+        return courseRepository.findAll();
+    }
+
+    @Override
+    public void deleteCourse(Long id) {
+
+        if (!courseRepository.existsById(id)) {
+            throw new RuntimeException("Course not found with id : " + id);
+        }
+
+        courseRepository.deleteById(id);
     }
 }
